@@ -24,8 +24,7 @@ the bugs. Skip the long tail.
 
 ## Persistence
 
-ACTIVE EVERY TIME a test is written or reviewed. No drift back to
-coverage-chasing. Still active if unsure. Off only: "stop high-impact
+Active whenever a test is written or reviewed. Off only: "stop high-impact
 testing" / "normal mode".
 
 ## The ladder

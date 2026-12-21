@@ -18,15 +18,14 @@ Tests that cannot prove necessity are not added by default.
 ## Workflow
 
 1. Understand the requirements first, then take action. Do not modify code first and guess the intent afterward.
-2. Use stronger reasoning during planning. During execution, default to medium-low reasoning or a lighter model when available.
-3. Do not keep the highest reasoning mode on throughout.
-4. Do not default to spinning up multiple agents in parallel. Complete one task in a single thread first, then decide whether to split it.
-5. Enable only the skills necessary to complete the task. Do not install heavy-process skills.
-6. Produce a minimal plan first. The plan must clearly state:
+2. Do not default to spinning up multiple agents in parallel. Complete one task in a single thread first, then decide whether to split it.
+3. Enable only the skills necessary to complete the task. Do not install heavy-process skills.
+4. For work with more than one step, produce a minimal plan first. The plan must clearly state:
    - Goals
    - Non-goals
    - Acceptance criteria
    - Scope not to be changed
+5. If execution starts stacking architecture, adding compatibility, expanding scope, or adding large test suites, stop and rewrite the minimal plan.
 
 ## Failure Modes
 
@@ -38,13 +37,6 @@ Tests that cannot prove necessity are not added by default.
 6. Using “add tests” as an excuse to keep adding abstraction, expanding scope, and making things seem complete.
 
 ## Action Boundaries
-
-Before taking action, restate:
-
-- What the user truly wants
-- The scope of this time
-- Things explicitly not to do
-- What counts as completion
 
 For any irreversible operation, wait for a user reply with the confirmation codeword before executing. The user must specify the confirmation codeword. Without the codeword, with the wrong codeword, or with any other reply, refuse execution outright.
 
@@ -83,28 +75,6 @@ Before adding any test, answer:
 
 If test code is longer or more convoluted than the implementation code, default to considering it over-engineering; delete the test or shrink the implementation.
 
-## Model Division of Labor
+## Completion
 
-- Requirement clarification and solution review: use stronger models.
-- Writing code, modifying code, and running tests: use medium-low-spec models or lighter execution models.
-- When the execution model starts stacking architecture, adding compatibility, expanding scope, or adding large test suites: stop immediately and rewrite the minimal plan.
-
-## Pre-Completion Checklist
-
-- Intent and acceptance criteria have been restated.
-- The solution is minimal, not maximal.
-- Non-goals have been marked.
-- Relevant code was read directly before forming conclusions.
-- Only the minimal set of files needed to complete the task was modified.
-- Related existing tests were run.
-- No tests were added for unrequired scenarios.
-- If tests were added, they only lock the current behavior and are very small.
-- Tests did not introduce new dependencies or directory structures.
-- The diff is small, with no extra files or leftover debug code.
-- No extra construction was done to make the result look complete.
-
-## General Principles
-
-Confirm intent first, then complete acceptance with minimal changes.
-Designs that cannot prove necessity are not done by default.
-Tests that cannot prove necessity are not added by default.
+Before finishing, read the diff once. Remove extra files, leftover debug code, and any change the acceptance criteria do not need.

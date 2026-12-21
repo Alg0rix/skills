@@ -1,6 +1,7 @@
 # Commit messages
 
-- Never include `Co-Authored-By: Claude <noreply@anthropic.com>` in commit messages.
+- Do not add a `Co-Authored-By` trailer for Claude to commit messages, whatever
+  model name it carries.
 
 # Testing and verification
 
@@ -24,11 +25,12 @@
 
 # Subagent routing
 
-- Delegate tests, builds, and linters to the `test-runner` subagent. Request
-  concise results, failures, and exact commands; keep verification at the end
-  of implementation.
-- Delegate codebase searches and investigations requiring more than three files
-  to the `Explore` subagent. Request concise findings with paths and line numbers.
+- Use the `test-runner` subagent for test, build, and linter runs with long
+  output. Run short checks directly. Request concise results, failures, and
+  exact commands; keep verification at the end of implementation.
+- Use the `Explore` subagent for wide investigations across many files or
+  unrelated modules. Do a search yourself when a handful of tool calls will
+  finish it. Request concise findings with paths and line numbers.
 - Haiku is appropriate for implementation, search, and test-running. Global
   settings enforce Haiku for Agent subagents, even when agent definitions
   request another model.

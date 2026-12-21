@@ -6,6 +6,8 @@ portable; these original paths are provenance, not runtime dependencies.
 - `~/.claude/CLAUDE.md`: no Claude commit trailer; high-impact tests through
   public interfaces; implement before testing; retain review; delegate
   verification to test-runner and investigations beyond three files to Explore.
+  The bundled template narrows both delegation rules to long-output runs and
+  wide investigations, and extends the trailer rule to any Claude model name.
 - `~/.claude/agents/{Explore,test-runner}.md`: bundled agent definitions.
 - `~/.claude/settings.json`: confirmed
   `env.CLAUDE_CODE_SUBAGENT_MODEL=haiku`. The empty attribution settings are a
